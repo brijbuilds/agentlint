@@ -165,7 +165,7 @@ docs/                      demo video, screenshots and DEVPOST-ENTRY.md
 
 ## Demo video and screenshots
 
-- [docs/demo.mp4](docs/demo.mp4): a 2 minute 1 second demo, 1280 × 720, 1.9 MB. It shows the live page, the audit chips, a conforming result, a failing example, and a cross-origin CORS check that passes.
+- [docs/demo.mp4](docs/demo.mp4): a 2 minute 9 second demo, 1280 × 720, 2.4 MB. It shows the live page, the audit chips, a conforming result, a failing example, and a cross-origin CORS check that passes.
 - [docs/hero.png](docs/hero.png): the live page before an audit.
 - [docs/audit-result.png](docs/audit-result.png): a conforming report and trace from the live site.
 - [docs/peer-page.png](docs/peer-page.png): the sample peer page at `/agentlint/peer/`.
