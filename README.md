@@ -2,6 +2,8 @@
 
 **An agentic website that audits other agentic websites.**
 
+**Live site:** <https://brijbuilds.github.io/agentlint/> · **Sample peer:** <https://brijbuilds.github.io/agentlint/peer/> · **Demo video:** [docs/demo.mp4](docs/demo.mp4)
+
 AgentLint publishes its own agent network in `agent-manifest.json`, runs that network in your browser, and
 checks another published agentic website against the
 [Worldwide Agentic Web MVP profile 0.2](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md).
@@ -9,7 +11,7 @@ It gives a pass, a fail or a warning for each check, with the reason.
 
 It is built for the Cognizant **Open Agentic Web Challenge**. There are no dependencies, no build step and no backend.
 
-![The AgentLint page after an audit](docs/screenshot.png)
+![The AgentLint page after an audit](docs/audit-result.png)
 
 ---
 
@@ -158,7 +160,15 @@ scripts/check-published.mjs audits this repository offline
 test/                      45 tests with node:test
 DEMO.md                    a two-minute demo script
 SUBMISSION.md              the Devpost submission text and checklist
+docs/                      demo video, screenshots and DEVPOST-ENTRY.md
 ```
+
+## Demo video and screenshots
+
+- [docs/demo.mp4](docs/demo.mp4): a 2 minute 1 second demo, 1280 × 720, 1.9 MB. It shows the live page, the audit chips, a conforming result, a failing example, and a cross-origin CORS check that passes.
+- [docs/hero.png](docs/hero.png): the live page before an audit.
+- [docs/audit-result.png](docs/audit-result.png): a conforming report and trace from the live site.
+- [docs/peer-page.png](docs/peer-page.png): the sample peer page at `/agentlint/peer/`.
 
 ## Licence
 
