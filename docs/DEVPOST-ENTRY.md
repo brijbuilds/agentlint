@@ -61,7 +61,7 @@ https://github.com/brijbuilds/agentlint
 https://github.com/brijbuilds/agentlint/blob/main/docs/demo.mp4
 ```
 
-The video is also in the repository at `docs/demo.mp4` (1280 × 720, 2 minutes 1 second, 1.9 MB). If the Devpost video field accepts only YouTube or Vimeo links, upload this file and paste the new link in place of the URL above.
+The video is also in the repository at `docs/demo.mp4` (1280 × 720, 2 minutes 9 seconds, 2.4 MB). If the Devpost video field accepts only YouTube or Vimeo links, upload this file and paste the new link in place of the URL above.
 
 ## "Try it out" links
 
