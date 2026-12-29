@@ -5,17 +5,17 @@ third-party trademarks or copyrighted music. Keep the narration plain.
 
 ## Before you record
 
+Use the live site <https://brijbuilds.github.io/agentlint/> or run it locally:
+
 ```shell
 npm start
 ```
 
-1. Open <http://localhost:3000/> in a clean browser window (no saved key), at about 1440 × 900.
-2. Use the second origin on port 3001. Do **not** audit it before recording, so the consent dialog is fresh. If you
-   already allowed it, click **Forget all decisions** in the Consent panel.
+1. Open <http://localhost:3000/> (or the live site) in a clean browser window (no saved key), at about 1440 × 900.
+2. For the cross-origin step, use a second origin. Locally that is port 3001; on the live site the sample peer is at <https://brijbuilds.github.io/agentlint/peer/>. Do **not** audit it before recording, so the consent dialog is fresh. If you already allowed it, click **Forget all decisions** in the Consent panel.
 3. Close other tabs. Hide bookmarks.
 
 ## Shot list
-
 | Time | On screen | Say |
 | --- | --- | --- |
 | 0:00 | The page | "This is AgentLint. It is an agentic website whose job is to check other agentic websites." |
@@ -35,7 +35,7 @@ npm start
 
 Take three PNG files at about 1440 × 900:
 
-1. The first audit report with the trace (`docs/screenshot.png` is a starting point).
+1. The first audit report with the trace.
 2. The consent dialog with the named origin.
 3. The **AI model settings** panel with a real router active and the key field blurred.
 
