@@ -19,11 +19,12 @@ export function createDemoScript() {
         // the consent card. Pick the partner by its network URL.
         const peerBy = (part) =>
           capabilities.find((capability) => capability.kind === 'peer' && String(capability.peerUrl).includes(part));
-        if (/agent customs|\bcustoms\b|hidden instruction|safety inspection/i.test(userText) && !url) {
+        const auditRequest = /^\s*audit\b/i.test(userText);
+        if (!auditRequest && /agent\s+customs|hidden instruction|safety inspection/i.test(userText)) {
           const peer = peerBy('agent_customs');
           if (peer) return { name: peer.name, arguments: { request: userText } };
         }
-        if (/deadline desk|\bdeadline|\bcontest|\bhackathon/i.test(userText) && !url) {
+        if (!auditRequest && /deadline desk|\bdeadline|\bcontest|\bhackathon/i.test(userText)) {
           const peer = peerBy('deadline_desk');
           if (peer) return { name: peer.name, arguments: { request: userText } };
         }
