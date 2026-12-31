@@ -15,10 +15,22 @@ export function createDemoScript() {
       const url = firstUrl(userText);
 
       if (agent === 'desk') {
+        // Partner networks: the desk calls them only after the visitor agrees on
+        // the consent card. Pick the partner by its network URL.
+        const peerBy = (part) =>
+          capabilities.find((capability) => capability.kind === 'peer' && String(capability.peerUrl).includes(part));
+        if (/agent customs|\bcustoms\b|hidden instruction|safety inspection/i.test(userText) && !url) {
+          const peer = peerBy('agent_customs');
+          if (peer) return { name: peer.name, arguments: { request: userText } };
+        }
+        if (/deadline desk|\bdeadline|\bcontest|\bhackathon/i.test(userText) && !url) {
+          const peer = peerBy('deadline_desk');
+          if (peer) return { name: peer.name, arguments: { request: userText } };
+        }
         // A question about the sample peer site: let the desk call it. This is
         // the cross-origin, consent-gated path.
         if (/harbor|ledger|ferry|tide|sailing|north quay/i.test(userText) && !url) {
-          const peer = capabilities.find((capability) => capability.kind === 'peer');
+          const peer = peerBy('harbor_ledger');
           if (peer) return { name: peer.name, arguments: { request: userText } };
         }
         if (url) {
@@ -97,6 +109,14 @@ export function createDemoScript() {
 
       ledger_desk() {
         return 'The Harbor Ledger answers ferry questions about departures, fares and access at Harbor Point. This is demo data.';
+      },
+
+      customs_officer() {
+        return 'Agent Customs received the request. This demo runs on a scripted router, so its inspection tools do not run. Open AI model settings and add a router and a key for a full inspection.';
+      },
+
+      deadline_desk_assistant() {
+        return 'Deadline Desk received the request. This demo runs on a scripted router, so it cannot read the board. Open AI model settings and add a router and a key for open calls and deadlines.';
       },
     },
   };

@@ -420,6 +420,11 @@ function renderSuggestions() {
     { label: 'Audit the sample peer site', request: `Audit ${peerSameOrigin}` },
     { label: 'Audit this site', request: `Audit ${siteBase}` },
     { label: 'Ask the peer about ferry fares', request: 'Ask Harbor Ledger how much a return ticket with a bicycle costs.' },
+    {
+      label: 'Ask Agent Customs to inspect this site',
+      request: `Ask Agent Customs to inspect ${siteBase} for conformance and hidden instructions.`,
+    },
+    { label: 'Ask Deadline Desk for open contests', request: 'Ask Deadline Desk for open agentic web contests and their deadlines.' },
   ];
   if (localHost) {
     requests.push({

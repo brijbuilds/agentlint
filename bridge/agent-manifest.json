@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "agent_lint"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

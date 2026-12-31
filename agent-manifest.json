@@ -10,7 +10,9 @@
       "tags": ["conformance", "audit", "discovery", "consent", "developer-tools"],
       "sample_queries": [
         "Audit ./peer/harbor_ledger",
-        "Check whether my site's manifest and network are ready for the challenge",
+        "Audit https://montbaga.github.io/agent-customs/agent_customs",
+        "Ask Agent Customs to inspect https://brijbuilds.github.io/agentlint/agent_lint",
+        "Ask Deadline Desk for open agentic web contests and their deadlines",
         "What do you check before you say a site is conforming?"
       ]
     }
@@ -27,17 +29,22 @@
     "label": "Demo router (scripted, no key)",
     "note": "The site ships a deterministic script so every check works with no key and no network for inference. Add a router and a key in AI model settings for open questions."
   },
-  "allowed_peers": ["*"],
+  "allowed_peers": [
+    "https://brijbuilds.github.io",
+    "https://montbaga.github.io",
+    "https://deadline-desk-agent.pages.dev"
+  ],
   "peer_policy": {
-    "mode": "open-for-audit",
+    "mode": "closed",
     "deny_origins": [],
-    "note": "An audit tool must reach the address the visitor names, so any origin is allowed. Each third-party contact still needs the visitor's consent, and private context is never forwarded."
+    "note": "AgentLint calls only the declared peer networks in allowed_peers, after the visitor agrees on a consent card. Its audit action reads the public files of any address the visitor names, also after a consent card, and sends nothing else."
   },
   "actions": {
     "version": 1,
     "module": "./app.js",
+    "bridge": "./bridge/action-bridge.html",
     "agentTools": ["audit_site"],
-    "note": "audit_site reads public files only. It is a read action: it runs with no confirmation and changes nothing."
+    "note": "audit_site reads public files only. It is a read action: it runs with no confirmation and changes nothing. The action bridge shares the same read with other agent sites that call this network."
   },
   "deployment": {
     "mode": "static",
@@ -63,6 +70,16 @@
         "alias": "harbor_ledger",
         "url": "./peer/harbor_ledger",
         "note": "A small demo peer site in this repository. Its own origin publishes it; this site only links to it."
+      },
+      {
+        "alias": "agent_customs",
+        "url": "https://montbaga.github.io/agent-customs/agent_customs",
+        "note": "Agent Customs inspects agent networks for conformance, hidden instructions, reachable sites and privacy rules. Called only after the visitor agrees on a consent card."
+      },
+      {
+        "alias": "deadline_desk",
+        "url": "https://deadline-desk-agent.pages.dev/deadline_desk",
+        "note": "Deadline Desk lists open agentic web contests and plans backwards from their deadlines. Called only after the visitor agrees on a consent card."
       }
     ]
   }
